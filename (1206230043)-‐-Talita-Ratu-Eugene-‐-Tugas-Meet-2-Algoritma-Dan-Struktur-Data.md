@@ -51,22 +51,21 @@ Dalam perbandingan antara Simple Search dan Binary Search berdasarkan Run Times 
 1. **Simple Search (Pencarian Linear):**
    - Jika terdapat 100 item, memerlukan 100 langkah untuk menyelesaikan pencarian.
    - Jika terdapat 4.000.000.000 item, memerlukan 4.000.000.000 langkah untuk menyelesaikan pencarian.
-   - Dalam hal ini, kompleksitas waktu Simple Search adalah O(n) (Linear Time), di mana jumlah langkah yang dibutuhkan sebanding dengan ukuran list.
+   - Dalam hal ini diketahu bahwa jumlah pengecekan maksimum angka sama dengan jumlah elemen yang dalam list tersebut sehingga sering disebut sebagai linear time O(n)
 
 2. **Binary Search (Pencarian Biner):**
    - Jika terdapat 100 item, hanya memerlukan sekitar 7 langkah untuk menyelesaikan pencarian.
    - Jika terdapat 4.000.000.000 item, hanya memerlukan sekitar 32 langkah untuk menyelesaikan pencarian.
-   - Dalam hal ini, kompleksitas waktu Binary Search adalah O(log n) (Logarithmic Time), di mana jumlah langkah yang dibutuhkan tumbuh secara logaritmik seiring dengan pertumbuhan ukuran list.
-Jadi, secara umum, Binary Search jauh lebih efisien dibandingkan dengan Simple Search karena menggunakan strategi pembagian setengah untuk mencari elemen yang dicari. Dengan demikian, Binary Search mampu menyelesaikan pencarian dengan jumlah langkah yang jauh lebih sedikit, bahkan pada ukuran list yang sangat besar sekalipun.
+   - Dalam hal ini, Binary search sendiri menerapkan yang namanya logaritmik time O(log n), di mana jumlah langkah yang dibutuhkan tumbuh secara logaritmik seiring dengan pertumbuhan ukuran list lalu melakukan pembagian pada setiap jumlah list yang ada untuk mencari elemen yang dicari.
 
 ### Big O Notation
-Big O Notation merupakan special notation (notasi Khusus) yang di gunakan untuk mendeskripsikan kecepatan suatu algoritma.
+Big O Notation merupakan special notation (notasi Khusus) yang di gunakan untuk mendeskripsikan kecepatan suatu algoritma. 
 1. Algoritma Running Times Grow at Different Rates 
 > Contoh : 
 * Seorang bernama Bob diminta untuk menulis algoritma untuk NASA.
 Algoritma ini digunakan untuk pendaratan di bulan, dan algoritma ini digunakan untuk menentukan posisi pendaratan.
  Bob hanya punya waktu 10 detik  untuk melakukan ini.
- Bob memiliki dua algoritma yaitu pencarian sederhana dan pencarian biner.
+ Bob memiliki dua algoritma yaitu simple search dan binary search. dan bom diminta untuk memilih algoritma yang tepat dan cepat. 
  Dengan asumsi bahwa pemeriksaan satu elemen memerlukan waktu 1 milidetik, Bob kemudian melakukan penghitungan pada 100 elemen.
  Jika Bob menggunakan penelusuran sederhana, penghitungannya memerlukan waktu  100 milidetik, namun jika ia menggunakan penelusuran biner, ia hanya perlu memeriksa 7 elemen dalam 7 milidetik.
  Kenyataannya, ada sekitar 1 miliar item yang harus dicari.
@@ -85,26 +84,25 @@ Algoritma ini digunakan untuk pendaratan di bulan, dan algoritma ini digunakan u
 
 3. Visualizing Diffrent Big O Run Times (Another Simple Case Study)
 > Contoh : ada 16 kotak bernomor 1 sampai 16. Algoritma manakah yang cocok untuk menjelaskan kondisi ini?
-* Simple search : Jika dijelaskan secara manual satu per satu sebanyak 16 kali, waktu yang dibutuhkan algoritma ini untuk dijalankan Tentu saja jumlah operasinya berbanding lurus dengan jumlah kotak yang diwakili, sehingga waktu eksekusi algoritma ini linier O(n).
-* Binary search : Lipat kertas untuk melambangkan sebuah kotak. Dengan pendekatan ini, melipat kertas sekali =  1 operasi menghasilkan 2 kotak dalam 1 operasi. Lipatan keempat akan memberi kamu 16 grid yang kamu butuhkan O(log n)
+* Simple search : Jika dijelaskan secara manual satu per satu sebanyak 16 kali, waktu yang dibutuhkan algoritma ini untuk dijalankan tentu saja jumlah operasinya berbanding lurus dengan jumlah kotak yang diwakili, sehingga waktu eksekusi algoritma ini linier O(n).
+* Binary search : Lipat kertas untuk melambangkan sebuah kotak. Dengan pendekatan ini, melipat kertas sekali =  1 operasi sehingga menghasilkan 2 kotak dalam 1 operasi. Lipatan keempat akan memberi kamu 16 grid yang kamu butuhkan O(log n)
 
 4. Big O Establishes a Worst-Case Run Time
 > Contoh: Mencari seseorang di buku telepon. Seperti mencari Adit.
- Namun data Adit ternyata tercantum pertama dalam phonebook, sehingga  tidak perlu  mencari semuanya. Jadi apakah algoritmanya menggunakan waktu O(n)? atau sebenarnya waktu O(1)?
+ Namun data Adit ternyata tercantum pertama dalam phonebook, sehingga  tidak perlu  mencari entri secara keseluruhan. Jadi apakah algoritmanya menggunakan O(n) time? atau justru O(1) time?
 
-* melalui kasus ini, kami langsung menemukan bahwa algoritma itu masih O(n) dan menjadi skenario terbaik dalam pemilihan algoritma. Sementara untuk Notasi Big O, di sisi lain, menangani skenario terburuk. Yang kemudian, misalnya, skenario terburuk, Anda akan mencari seluruhnya (setiap entri di buku telepon). Ini dapat digunakan untuk memastikan bahwa pencarian sederhana tidak  lebih lambat/lebih buruk dari waktu O(n).
+* melalui kasus ini, kita langsung menemukan bahwa algoritma yang digunakan adalah O(n) time dan itu menjadi skenario terbaik dalam pemilihan algoritma. Sementara untuk Notasi Big O -di sisi lain- menangani skenario terburuk. Yang dimana skenario terburuk, contohnya kamu akan mencari seluruhnya (setiap entri di buku telepon). Ini dapat digunakan untuk memastikan bahwa pencarian sederhana tidak lebih lambat/lebih buruk dari waktu O(n).
 
 5. Some Common Big O Run Times
-Berikut adalah daftar Big O Notation yang umum ditemui (dari yang cepat ke lambat) :
-- O(Log n), dikenal juga dengan long time. Contohnya yaitu Binary Search.
-•	O(n), dikenal juga dengan linear time. Contohnya yaitu Simple Search.
-•	O(n * Log n), contohnya yaitu Quicksort.
-•	O(n^2), contohnya Selection Short.
-•	O(n!), contohnya yaitu A really slow algorithm, like the traveling sales person.
+> Berikut beberapa daftar Big O Notation yang umum ditemui (cepat ke lambat) :
+* O(Log n), dikenal juga dengan long time. Contohnya yaitu Binary Search.
+* O(n), dikenal juga dengan linear time. Contohnya yaitu Simple Search.
+* O(n^2), contohnya Selection Short.
+* dan lainnya.
 
-6. Big O Notation (RECAP)
-* Kecepatan algoritma tidak diukur dalam hitungan detik, tetapi dengan jumlah operasi yang diperlukan. Dengan kata lain, kita ingin memahami bagaimana waktu eksekusi suatu algoritma berkembang seiring dengan peningkatan jumlah input. 
-* Waktu eksekusi suatu algoritma direkam atau diungkapkan menggunakan notasi Big-O. O(Log n) lebih cepat daripada O(n), tetapi perbedaan kecepatannya menjadi lebih nyata seiring dengan bertambahnya jumlah elemen.
+6. Big O Notation
+* Kecepatan algoritma sendiri tidak diukur dalam hitungan detik, tetapi dengan jumlah operasi yang diperlukan. Dengan kata lain, kita ingin memahami bagaimana waktu eksekusi suatu algoritma berkembang seiring dengan peningkatan jumlah input. 
+* Waktu eksekusi suatu algoritma direkam menggunakan notasi Big-O. dimana penggunaan O(Log n) time lebih cepat daripada O(n) time, tetapi perbedaan kecepatannya menjadi lebih nyata seiring dengan bertambahnya jumlah elemen.
 
 ### Tujuan 
 Memberikan pemahaman dasar tentang konsep kecepatan algoritma, kompleksitas waktu, dan penerapan Big O Notation untuk memilih algoritma yang efisien dalam pemrograman komputer.
